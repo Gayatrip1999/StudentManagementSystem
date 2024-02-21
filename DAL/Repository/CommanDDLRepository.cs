@@ -36,7 +36,7 @@ namespace DAL.Repository
             }
         }
 
-        public async Task<List<CommanAllDDL>> DDL_M_District_Select(int M_StateID, string Language, int M_UserID)
+        public async Task<List<CommanAllDDL>> DDL_M_District_Select(int M_IndicatorGrievanceAreaID, string Language, int M_UserID)
         {
             var sp = "DDL_M_District_Select";
             using (var connection = context.CreateConnection)
@@ -44,7 +44,7 @@ namespace DAL.Repository
                 var result = await connection.QueryAsync<CommanAllDDL>(sp,
                     new
                     {
-                        M_StateID = M_StateID,
+                        M_IndicatorGrievanceAreaID = M_IndicatorGrievanceAreaID,
                         Language = Language,
                         M_UserID= M_UserID,
 
@@ -67,6 +67,25 @@ namespace DAL.Repository
                         Language = Language,
                         M_UserID = M_UserID,
                     }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
+        public async Task<List<CommanAllDDL>> DDL_M_Indicator_Select(int GroupID, string Language, int M_UserID)
+        {
+            var sp = "DDL_M_Indicator_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
+                    new
+                    {
+                        GroupID = GroupID,
+                        Language = Language,
+                        M_UserID = M_UserID,
+
+                    }, commandType: CommandType.StoredProcedure);
+
 
                 return result.ToList();
             }
@@ -98,6 +117,40 @@ namespace DAL.Repository
                     new
                     {
                         Language = Language,
+                        M_UserID = M_UserID,
+
+                    }, commandType: CommandType.StoredProcedure);
+
+
+                return result.ToList();
+            }
+        }
+
+        public async Task<List<CommanAllDDL>> DDL_M_Taluka_Select(int M_StateID, int M_DistrictID, string Language, int M_UserID)
+        {
+            var sp = "DDL_M_Taluka_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
+                    new
+                    {
+                        M_UserID = M_UserID,
+
+                    }, commandType: CommandType.StoredProcedure);
+
+
+                return result.ToList();
+            }
+        }
+
+        public async Task<List<CommanAllDDL>> DDL_M_Village_Select(int M_StateID, int M_DistrictID, int M_TalukaID, string Language, int M_UserID)
+        {
+            var sp = "DDL_M_Village_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
+                    new
+                    {
                         M_UserID = M_UserID,
 
                     }, commandType: CommandType.StoredProcedure);
