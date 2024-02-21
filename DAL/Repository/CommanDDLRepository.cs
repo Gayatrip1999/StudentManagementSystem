@@ -19,72 +19,24 @@ namespace DAL.Repository
             this.context = context;
         }
 
-        public async Task<List<DDLAriaType>> DDL_M_AreaType(int M_UserID, string Flag)
+        public async Task<List<CommanAllDDL>> DDL_M_District_Select(int M_StateID, string Language, int M_UserID)
         {
-            var sp = "DDL_M_AreaType";
+            var sp = "DDL_M_District_Select";
             using (var connection = context.CreateConnection)
             {
-                var result = await connection.QueryAsync<DDLAriaType>(sp,
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
                     new
                     {
-                        M_UserID = M_UserID,
-                        Flag = Flag,
+                        M_StateID = M_StateID,
+                        Language = Language,
+                        M_UserID= M_UserID,
 
                     }, commandType: CommandType.StoredProcedure);
 
 
                 return result.ToList();
             }
-        }
-        public async Task<List<DDLAria>> DDL_M_Area(int M_AreaTypeID, int M_UserID, string Flag)
-        {
-            var sp = "DDL_M_Area";
-            using (var connection = context.CreateConnection)
-            {
-                var result = await connection.QueryAsync<DDLAria>(sp,
-                    new
-                    {
-                        M_AreaTypeID = M_AreaTypeID,
-                        M_UserID = M_UserID,
-                        Flag = Flag,
-
-                    }, commandType: CommandType.StoredProcedure);
-
-
-                return result.ToList();
-            }
-        }
-        public async Task<List<DDL_M_Role>> DDL_M_Role(int M_UserID, string Flag)
-        {
-            var sp = "DDL_M_Role";
-            using (var connection = context.CreateConnection)
-            {
-                var result = await connection.QueryAsync<DDL_M_Role>(sp,
-                    new
-                    {
-                        M_UserID = M_UserID,
-                        Flag = Flag
-                    }, commandType: CommandType.StoredProcedure);
-
-                return result.ToList();
-            }
-        }
-        public async Task<List<DDL_M_Designation>> DDL_M_Designation(int M_RoleID, int M_UserID, string Flag)
-        {
-            var sp = "DDL_M_Designation";
-            using (var connection = context.CreateConnection)
-            {
-                var result = await connection.QueryAsync<DDL_M_Designation>(sp,
-                    new
-                    {
-                        M_RoleID= M_RoleID,
-                        M_UserID = M_UserID,
-                        Flag = Flag
-                    }, commandType: CommandType.StoredProcedure);
-
-                return result.ToList();
-            }
-        }
+        }        
        
     }
 }

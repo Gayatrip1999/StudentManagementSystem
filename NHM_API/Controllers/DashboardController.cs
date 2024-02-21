@@ -30,39 +30,39 @@ namespace NHM_API.Controllers
             config = _config;
         }
 
-        [Authorize]
-        [HttpGet("Get_M_ApplicantRegister_Track_View_Grid_Select")]
-        public async Task<IActionResult> Get_M_ApplicantRegister_Track_View_Grid_Select(int M_FinancialYearID, int M_MonthID, int M_ApplicantRegisterID, string Flag, int M_UserID)
-        {
-            try
-            {
-                var result = await dashboardRepository.Track_Select(M_FinancialYearID, M_MonthID, M_ApplicantRegisterID, Flag, M_UserID);
-                if (result.Count() > 0)
-                {
-                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
-                    res.Message = "Successful";
-                    res.Data = result;
-                    res.Status = true;
-                    return Ok(res);
-                }
-                else
-                {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
-                    res.Message = "Record Not Found";
-                    res.Data = result;
-                    res.Status = false;
-                    return Ok(res);
-                }
-            }
-            catch (Exception ex)
-            {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
-                res.Message = "System Error";
-                res.Data = ex;
-                res.Status = false;
-                return Ok(res);
-            }
-        }
+        //[Authorize]
+        //[HttpGet("Get_M_ApplicantRegister_Track_View_Grid_Select")]
+        //public async Task<IActionResult> Get_M_ApplicantRegister_Track_View_Grid_Select(int M_FinancialYearID, int M_MonthID, int M_ApplicantRegisterID, string Flag, int M_UserID)
+        //{
+        //    try
+        //    {
+        //        var result = await dashboardRepository.Track_Select(M_FinancialYearID, M_MonthID, M_ApplicantRegisterID, Flag, M_UserID);
+        //        if (result.Count() > 0)
+        //        {
+        //            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+        //            res.Message = "Successful";
+        //            res.Data = result;
+        //            res.Status = true;
+        //            return Ok(res);
+        //        }
+        //        else
+        //        {
+        //            res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+        //            res.Message = "Record Not Found";
+        //            res.Data = result;
+        //            res.Status = false;
+        //            return Ok(res);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+        //        res.Message = "System Error";
+        //        res.Data = ex;
+        //        res.Status = false;
+        //        return Ok(res);
+        //    }
+        //}
 
     }
 }

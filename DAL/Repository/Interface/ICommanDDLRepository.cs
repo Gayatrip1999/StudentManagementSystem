@@ -9,10 +9,8 @@ namespace DAL.Repository.Interface
 {
     public interface ICommanDDLRepository
     {
-        Task<List<DDLAriaType>> DDL_M_AreaType(int M_UserID, string Flag);
-        Task<List<DDLAria>> DDL_M_Area(int M_AreaTypeID,int M_UserID, string Flag);
-        Task<List<DDL_M_Role>> DDL_M_Role(int M_UserID, string Flag);
-        Task<List<DDL_M_Designation>> DDL_M_Designation(int M_RoleID, int M_UserID, string Flag);
+        Task<List<CommanAllDDL>> DDL_M_District_Select(int M_StateID, string Language,int M_UserID);
+     
        
     }
 }
