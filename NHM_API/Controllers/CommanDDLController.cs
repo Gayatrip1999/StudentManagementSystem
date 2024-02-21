@@ -91,11 +91,11 @@ namespace NHM_API.Controllers
         }
 
         [HttpGet("Get_DDL_M_Employee_Select")]
-        public async Task<IActionResult> Get_DDL_M_Employee_Select(int M_DesignationID, string Language, int M_UserID)
+        public async Task<IActionResult> Get_DDL_M_Employee_Select(int M_DesignationID, int M_UserID)
         {
             try
             {
-                var result = await commanDDLRepository.DDL_M_Employee_Select(M_DesignationID, Language, M_UserID);
+                var result = await commanDDLRepository.DDL_M_Employee_Select(M_DesignationID, M_UserID);
                 if (result.Count() > 0)
                 {
                     res.Code = Convert.ToInt32(HttpStatusCode.OK);

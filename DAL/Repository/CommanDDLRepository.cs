@@ -55,7 +55,7 @@ namespace DAL.Repository
             }
         }
 
-        public async Task<List<CommanAllDDL>> DDL_M_Employee_Select(int M_DesignationID, string Language, int M_UserID)
+        public async Task<List<CommanAllDDL>> DDL_M_Employee_Select(int M_DesignationID, int M_UserID)
         {
             var sp = "DDL_M_Employee_Select";
             using (var connection = context.CreateConnection)
@@ -64,7 +64,6 @@ namespace DAL.Repository
                     new
                     {
                         M_DesignationID = M_DesignationID,
-                        Language = Language,
                         M_UserID = M_UserID,
                     }, commandType: CommandType.StoredProcedure);
 
@@ -134,6 +133,9 @@ namespace DAL.Repository
                 var result = await connection.QueryAsync<CommanAllDDL>(sp,
                     new
                     {
+                        M_StateID = M_StateID,
+                        M_DistrictID = M_DistrictID,
+                        Language = Language,
                         M_UserID = M_UserID,
 
                     }, commandType: CommandType.StoredProcedure);
@@ -151,6 +153,10 @@ namespace DAL.Repository
                 var result = await connection.QueryAsync<CommanAllDDL>(sp,
                     new
                     {
+                        M_StateID = M_StateID,
+                        M_DistrictID = M_DistrictID,
+                        M_TalukaID = M_TalukaID,
+                        Language = Language,
                         M_UserID = M_UserID,
 
                     }, commandType: CommandType.StoredProcedure);
