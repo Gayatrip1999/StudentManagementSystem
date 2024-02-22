@@ -55,12 +55,11 @@ namespace NHM_API.Controllers
                                 token_type = "bearer",
                                 M_UserID = result[i].M_UserID,
                                 M_RoleID = result[i].M_RoleID,
-                                M_AreaTypeID = result[i].M_AreaTypeID,
-                                M_AreaID = result[i].M_AreaID,
+                                M_IndicatorGrievanceAreaID = result[i].M_IndicatorGrievanceAreaID,
+                                M_DistrictID = result[i].M_DistrictID,
                                 M_DesignationID = result[i].M_DesignationID,
+                                M_EmployeeID = result[i].M_EmployeeID,
                                 EmployeeName = result[i].EmployeeName,
-                                AndroidDeviceID = result[i].AndroidDeviceID,
-                                M_ApplicantRegisterID = result[i].M_ApplicantRegisterID,
                                 Loginmessage = result[i].Loginmessage,
                                 Responsecode = result[i].Responsecode,
                             });
@@ -132,19 +131,19 @@ namespace NHM_API.Controllers
             new Login_Model{Username="Swati", Password="Shah"},
             new Login_Model{Username="Rashmi", Password="Shah"},
         };
-        [Authorize]
-        [HttpGet]
-        [Route("GetLogin")]
-        public List<Login_Model> GetLogin()
-        {
-            try
-            {
-                return lisMembers;
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-        }
+        //[Authorize]
+        //[HttpGet]
+        //[Route("GetLogin")]
+        //public List<Login_Model> GetLogin()
+        //{
+        //    try
+        //    {
+        //        return lisMembers;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return null;
+        //    }
+        //}
     }
 }
