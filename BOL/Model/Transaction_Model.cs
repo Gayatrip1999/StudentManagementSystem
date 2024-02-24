@@ -9,36 +9,7 @@ namespace BOL.Model
 {
     public class Transaction_Model
     {
-        /*
-            <summary>
-            Comman Model for DocumentVerification & VisitScheduled
-            </summary>
-         */
-
-        public int RowNum { get; set; }
-        public int TotalCount { get; set; }
-        public int M_ApplicantRegisterID { get; set; }
-        public int M_Applicant_Visit_DocumentID { get; set; }
-        public DateTime ReceivedDate { get; set; }
-        public string? ApplicantCode { get; set; }
-        public string? ApplicantName { get; set; }
-        public string? Mobile { get; set; }
-        public string? Email { get; set; }
-        public string? NursingHomeName { get; set; }
-        public string? NursingHomeAddress { get; set; }
-        public DateTime? VisitScheduled_Date { get; set; }
-        public string? VisitScheduled_Time { get; set; }
-        public DateTime? DocVerificationDate { get; set; }
-        public DateTime? SiteVerificationDate { get; set; }
-        public string? SiteVerification_Path { get; set; }
-        public string? SiteVerification_Latitude { get; set; }
-        public string? SiteVerification_Longitude { get; set; }
-        public string? ApplicantForm_Path { get; set; }
-        public int M_StatusID { get; set; }
-        public string? M_Status { get; set; }
-        public int Applicant_M_StatusID { get; set; }
-        public string? TalukaName { get; set; }
-        public int M_UserID { get; set; }
+        
     }
   
 
