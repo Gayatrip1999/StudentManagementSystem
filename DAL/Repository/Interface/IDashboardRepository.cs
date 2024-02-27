@@ -9,7 +9,7 @@ namespace DAL.Repository.Interface
 {
     public interface IDashboardRepository
     {
-        Task<List<Track_View_Grid_Model>> Track_Select(int M_FinancialYearID,int M_MonthID,int M_ApplicantRegisterID, string Flag, int M_UserID);
+        Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
         
     }
 }

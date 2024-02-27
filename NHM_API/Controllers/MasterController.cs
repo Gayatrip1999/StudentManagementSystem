@@ -221,6 +221,14 @@ namespace NHM_API.Controllers
                             res.Status = true;
                             return Ok(res);
                         }
+                        else if (item.Responsecode == 3)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "You Can Not Delete this Record";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
                     }
                     res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
                     res.Message = "Something went to wrong";

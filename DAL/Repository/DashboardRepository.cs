@@ -18,25 +18,34 @@ namespace DAL.Repository
         {
             this.context = _context;
         }
-        public async Task<List<Track_View_Grid_Model>> Track_Select(int M_FinancialYearID, int M_MonthID, int M_ApplicantRegisterID, string Flag, int M_UserID)
+
+        public async Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
         {
-            var SP = "M_ApplicantRegister_Track_View_Grid_Select";
+            var SP = "DB_T_GrievanceRegistration_Select";
             using (var connection = context.CreateConnection)
             {
-                var result = await connection.QueryAsync<Track_View_Grid_Model>(SP,
+                var result = await connection.QueryAsync<DB_T_GrievanceRegistration_Select_Model>(SP,
                     new
                     {
-                        M_FinancialYearID = M_FinancialYearID,
-                        M_MonthID = M_MonthID,
-                        M_ApplicantRegisterID = M_ApplicantRegisterID,
+                        GrievanceDate = GrievanceDate,
+                        M_IndicatorGrievanceAreaID = M_IndicatorGrievanceAreaID,
+                        M_DistrictID = M_DistrictID,
+                        M_TalukaID = M_TalukaID,
+                        M_IndicatorGrievanceTypeID = M_IndicatorGrievanceTypeID,
+                        M_StatusID = M_StatusID,
+                        PhotoPath = "PhotoPath",
+                        ShowBy = ShowBy,
                         Flag = Flag,
+                        Language = Language,
                         M_UserID = M_UserID,
+                        FromTop = FromTop,
+                        ToTop = ToTop,
 
                     }, commandType: CommandType.StoredProcedure);
 
                 return result.ToList();
             }
-        }
+        } 
         
 
     }

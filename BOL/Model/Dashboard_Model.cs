@@ -11,27 +11,37 @@ namespace BOL.Model
         public string? ParamName { get; set; }
         public int TotalCount { get; set; }
     }
-    public class Track_View_Grid_Model
+    public class DB_T_GrievanceRegistration_Select_Model
     {
-        public int RowNum { get; set; }
-        public int M_ApplicantRegisterID { get; set; }
-        public int M_FinancialYearID { get; set; }
-        public int M_MonthID { get; set; }
-        public DateTime AppliedDate { get; set; }
-        public int ApplicationType_M_IndicatorID { get; set; }
-        public string? ApplicationType_M_Indicator { get; set; }
-        public string? ApplicantCode { get; set; }
-        public string? ApplicantName { get; set; }
-        public int M_AreaTypeID { get; set; }
-        public string? AreaTypeName { get; set; }
-        public int M_Area_Wise_DistrictID { get; set; }
-        public string? AreaName { get; set; }
-        public int To_M_StatusID { get; set; }
-        public string? M_StatusName { get; set; }
-        public int Payment_M_StatusID { get; set; }
-        public string? Payment_M_StatusName { get; set; }
-        public decimal? PaymentAmount { get; set; }
-        public int M_UserID { get; set; }
+            public int? RowNum { get; set; }
+            public int? TotalCount { get; set; }
+            public int M_FinancialYearID { get; set; }
+            public int? M_MonthID { get; set; }
+            public int? M_IndicatorGrievanceAreaID { get; set; }
+            public string? M_IndicatorGrievanceArea { get; set; }
+            public string? CenterName { get; set; }
+            public int? M_DistrictID { get; set; }
+            public string? DistrictName { get; set; }
+            public int? M_TalukaID { get; set; }
+            public string? TalukaName { get; set; }
+            public int? M_VillageID { get; set; }
+            public string? VillageName { get; set; }
+            public string? AreaName { get; set; }
+            public string? AreaAddress { get; set; }
+            public string? HospitalName { get; set; }
+            public string? HospitalAddress { get; set; }
+            public string? DoctorName { get; set; }
+            public string? DoctorAddress { get; set; }
+            public string? ReferredDoctorName { get; set; }
+            public string? PatientName { get; set; }
+            public string? PatientAddress { get; set; }
+            public int? M_IndicatorGrievanceTypeID { get; set; }
+            public string? M_IndicatorGrievanceType { get; set; }
+            public string? GrievanceDetails { get; set; }
+            public int? M_StatusID { get; set; }
+            public string? StatusName { get; set; }
+            public int? M_UserID { get; set; }
+
     }
 
 }
