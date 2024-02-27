@@ -9,6 +9,7 @@ namespace DAL.Repository.Interface
 {
     public interface IDashboardRepository
     {
+        Task<List<ResponsesCode_Validation>> DB_T_GrievanceTransfer_Action(DB_T_GrievanceTransfer_Action_Model obj_dB_T_GrievanceTransfer_Action);
         Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
         
     }

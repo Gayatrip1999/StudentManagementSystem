@@ -45,8 +45,20 @@ namespace DAL.Repository
 
                 return result.ToList();
             }
-        } 
-        
+        }
+
+        public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceTransfer_Action(DB_T_GrievanceTransfer_Action_Model obj_dB_T_GrievanceTransfer_Action)
+        {
+            var sp = "DB_T_GrievanceTransfer_Action";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_dB_T_GrievanceTransfer_Action
+                   , commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
 
     }
 }

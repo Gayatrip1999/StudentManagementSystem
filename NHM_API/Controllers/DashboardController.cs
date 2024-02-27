@@ -64,5 +64,68 @@ namespace NHM_API.Controllers
             }
         }
 
+        [Authorize]
+        [HttpPost("Post_DB_T_GrievanceTransfer_Action")]
+        public async Task<IActionResult> Post_DB_T_GrievanceTransfer_Action([FromForm] DB_T_GrievanceTransfer_Action_Model obj_dB_T_GrievanceTransfer_Action)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_T_GrievanceTransfer_Action(obj_dB_T_GrievanceTransfer_Action);
+                if (result.Count > 0)
+                {
+                    foreach (var item in result)
+                    {
+                        if (item.Responsecode == 1)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Grievance Acknowledge Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 2)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Grievance Escalated Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 3)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Grievance Not Exists";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                    }
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = true;
+                    return Ok(res);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = true;
+                return Ok(res);
+            }
+
+        }
+
     }
 }

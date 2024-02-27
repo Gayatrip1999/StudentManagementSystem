@@ -11,6 +11,15 @@ namespace BOL.Model
         public string? ParamName { get; set; }
         public int TotalCount { get; set; }
     }
+
+    public class DB_T_GrievanceTransfer_Action_Model
+    {
+        public int? T_GrievanceRegistrationID { get; set; }
+        public string? Remark { get; set; }
+        public string? Flag { get; set; }
+        public int? M_UserID { get; set; }
+    }
+
     public class DB_T_GrievanceRegistration_Select_Model
     {
             public int? RowNum { get; set; }
