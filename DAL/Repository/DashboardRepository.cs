@@ -19,7 +19,7 @@ namespace DAL.Repository
             this.context = _context;
         }
 
-        public async Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        public async Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
         {
             var SP = "DB_T_GrievanceRegistration_Select";
             using (var connection = context.CreateConnection)
@@ -33,7 +33,7 @@ namespace DAL.Repository
                         M_TalukaID = M_TalukaID,
                         M_IndicatorGrievanceTypeID = M_IndicatorGrievanceTypeID,
                         M_StatusID = M_StatusID,
-                        PhotoPath = "PhotoPath",
+                        PhotoPath = PhotoPath,
                         ShowBy = ShowBy,
                         Flag = Flag,
                         Language = Language,
