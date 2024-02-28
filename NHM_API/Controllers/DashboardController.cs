@@ -127,5 +127,39 @@ namespace NHM_API.Controllers
 
         }
 
+        [Authorize]
+        [HttpGet("Get_DB_UserWiseGrievanceStatus_Select")]
+        public async Task<IActionResult> Get_DB_UserWiseGrievanceStatus_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceTypeID, int M_StatusID, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_UserWiseGrievanceStatus_Select(GrievanceDate, M_IndicatorGrievanceTypeID, M_StatusID, "PhotoPath", Flag, Language, M_UserID, FromTop, ToTop);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = false;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+
     }
 }

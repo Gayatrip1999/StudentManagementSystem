@@ -59,6 +59,28 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<DB_UserWiseGrievanceStatus_Select_Model>> DB_UserWiseGrievanceStatus_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        {
+            var SP = "DB_UserWiseGrievanceStatus_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<DB_UserWiseGrievanceStatus_Select_Model>(SP,
+                    new
+                    {
+                        GrievanceDate = GrievanceDate,
+                        M_IndicatorGrievanceTypeID = M_IndicatorGrievanceTypeID,
+                        M_StatusID = M_StatusID,
+                        PhotoPath = PhotoPath,
+                        Flag = Flag,
+                        Language = Language,
+                        M_UserID = M_UserID,
+                        FromTop = FromTop,
+                        ToTop = ToTop,
 
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
     }
 }

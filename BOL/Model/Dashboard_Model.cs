@@ -54,4 +54,38 @@ namespace BOL.Model
 
     }
 
+    public class DB_UserWiseGrievanceStatus_Select_Model
+    {
+        public int? RowNum { get; set; }
+        public int? TotalCount { get; set; }
+        public int? T_GrievanceRegistrationID { get; set; }
+        public int M_FinancialYearID { get; set; }
+        public int? M_MonthID { get; set; }
+        public int? M_IndicatorGrievanceAreaID { get; set; }
+        public string? M_IndicatorGrievanceArea { get; set; }
+        public string? CenterName { get; set; }
+        public int? M_DistrictID { get; set; }
+        public string? DistrictName { get; set; }
+        public int? M_TalukaID { get; set; }
+        public string? TalukaName { get; set; }
+        public int? M_VillageID { get; set; }
+        public string? VillageName { get; set; }
+        public string? AreaName { get; set; }
+        public string? AreaAddress { get; set; }
+        public string? HospitalName { get; set; }
+        public string? HospitalAddress { get; set; }
+        public string? DoctorName { get; set; }
+        public string? DoctorAddress { get; set; }
+        public string? ReferredDoctorName { get; set; }
+        public string? PatientName { get; set; }
+        public string? PatientAddress { get; set; }
+        public int? M_IndicatorGrievanceTypeID { get; set; }
+        public string? M_IndicatorGrievanceType { get; set; }
+        public string? GrievanceDetails { get; set; }
+        public int? M_StatusID { get; set; }
+        public string? StatusName { get; set; }
+        public int? M_UserID { get; set; }
+
+    }
+
 }
