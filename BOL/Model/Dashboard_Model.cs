@@ -24,6 +24,7 @@ namespace BOL.Model
     {
             public int? RowNum { get; set; }
             public int? TotalCount { get; set; }
+            public int? T_GrievanceRegistrationID { get; set; }
             public int M_FinancialYearID { get; set; }
             public int? M_MonthID { get; set; }
             public int? M_IndicatorGrievanceAreaID { get; set; }
