@@ -19,6 +19,28 @@ namespace DAL.Repository
             this.context = _context;
         }
 
+        public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action)
+        {
+            var sp = "DB_T_GrievanceRegistrationWiseReport_Action";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_dB_T_GrievanceRegistrationWiseReport_Action
+                    , commandType: CommandType.StoredProcedure);
+                return result.ToList();
+            }
+        }
+
+        public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseSiteVisit_Action(DB_T_GrievanceRegistrationWiseSiteVisit_Action_Model obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action)
+        {
+            var sp = "DB_T_GrievanceRegistrationWiseSiteVisit_Action";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action
+                    , commandType: CommandType.StoredProcedure);
+                return result.ToList();
+            }
+        }
+
         public async Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
         {
             var SP = "DB_T_GrievanceRegistration_Select";

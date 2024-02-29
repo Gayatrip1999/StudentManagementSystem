@@ -12,5 +12,7 @@ namespace DAL.Repository.Interface
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceTransfer_Action(DB_T_GrievanceTransfer_Action_Model obj_dB_T_GrievanceTransfer_Action);
         Task<List<DB_T_GrievanceRegistration_Select_Model>> DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
         Task<List<DB_UserWiseGrievanceStatus_Select_Model>> DB_UserWiseGrievanceStatus_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
+        Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseSiteVisit_Action(DB_T_GrievanceRegistrationWiseSiteVisit_Action_Model obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action);
+        Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action);
     }
 }

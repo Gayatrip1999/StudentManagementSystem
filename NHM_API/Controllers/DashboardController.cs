@@ -16,6 +16,9 @@ namespace NHM_API.Controllers
     [ApiController]
     public class DashboardController : ControllerBase
     {
+        private readonly string RootDir = "wwwroot\\Upload\\";
+        private readonly string Report = "wwwroot\\Upload\\AamchiMulgi\\ActionReport" + "\\";
+        private readonly string Photo = "wwwroot\\Upload\\AamchiMulgi\\VisitPhoto" + "\\";
         private readonly string WebRootPath;
         private IConfiguration config;
         private readonly IDashboardRepository dashboardRepository;
@@ -161,5 +164,147 @@ namespace NHM_API.Controllers
             }
         }
 
+        [Authorize]
+        [HttpPatch("Patch_DB_T_GrievanceRegistrationWiseSiteVisit_Action")]
+        public async Task<IActionResult> Patch_DB_T_GrievanceRegistrationWiseSiteVisit_Action([FromForm] DB_T_GrievanceRegistrationWiseSiteVisit_Action_Model obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_T_GrievanceRegistrationWiseSiteVisit_Action(obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action);
+                if (result.Count > 0)
+                {
+                    foreach (var item in result)
+                    {
+                        if (item.Responsecode == 1)
+                        {
+                            if (obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action.VisitPhoto != null)
+                            {
+                                if (!Directory.Exists(RootDir))
+                                {
+                                    Directory.CreateDirectory(RootDir);
+                                }
+                                if (!Directory.Exists(Photo))
+                                {
+                                    Directory.CreateDirectory(Photo);
+                                }
+                                // Convert base64 string to byte array
+                                byte[] DocBytes = Convert.FromBase64String(obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action.VisitPhoto);
+                                var fileName = $"{obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action.T_GrievanceRegistrationID}.jpg";
+                                var filePath = Path.Combine(Directory.GetCurrentDirectory(), Photo, fileName);
+                                System.IO.File.WriteAllBytes(filePath, DocBytes);
+                            }
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "VisitPhoto Save Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 2)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Record Not Exists For Update";
+                            res.Data = result;
+                            res.Status = false;
+                            return Ok(res);
+                        }
+                    }
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+
+        #region Report_Action
+        [Authorize]
+        [HttpPatch("Patch_DB_T_GrievanceRegistrationWiseReport_Action")]
+        public async Task<IActionResult> Patch_DB_T_GrievanceRegistrationWiseReport_Action([FromForm] DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_T_GrievanceRegistrationWiseReport_Action(obj_dB_T_GrievanceRegistrationWiseReport_Action);
+                if (result.Count > 0)
+                {
+                    foreach (var item in result)
+                    {
+                        if (item.Responsecode == 1)
+                        {
+                            if (obj_dB_T_GrievanceRegistrationWiseReport_Action.ActionReport != null)
+                            {
+                                if (!Directory.Exists(RootDir))
+                                {
+                                    Directory.CreateDirectory(RootDir);
+                                }
+                                if (!Directory.Exists(Report))
+                                {
+                                    Directory.CreateDirectory(Report);
+                                }
+                                // Convert base64 string to byte array
+                                byte[] DocBytes = Convert.FromBase64String(obj_dB_T_GrievanceRegistrationWiseReport_Action.ActionReport);
+                                var fileName = $"{obj_dB_T_GrievanceRegistrationWiseReport_Action.T_GrievanceRegistrationID}.pdf";
+                                var filePath = Path.Combine(Directory.GetCurrentDirectory(), Report, fileName);
+                                System.IO.File.WriteAllBytes(filePath, DocBytes);
+                            }
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "ActionReport Save Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 2)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Record Not Exists For Update";
+                            res.Data = result;
+                            res.Status = false;
+                            return Ok(res);
+                        }
+                    }
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+        #endregion
     }
 }
+

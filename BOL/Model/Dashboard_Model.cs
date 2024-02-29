@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -86,6 +87,24 @@ namespace BOL.Model
         public string? StatusName { get; set; }
         public int? M_UserID { get; set; }
 
+    }
+
+    public class DB_T_GrievanceRegistrationWiseSiteVisit_Action_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        public string? VisitPhoto { get; set; }
+        public string? VisitRemark { get; set; }
+        public int? M_UserID { get; set; }
+    }
+
+    public class DB_T_GrievanceRegistrationWiseReport_Action_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        public string? ActionReport { get; set; }
+        public string? ActionRemark { get; set; }
+        public int? M_UserID { get; set; }
     }
 
 }
