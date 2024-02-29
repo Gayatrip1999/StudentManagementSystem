@@ -24,6 +24,72 @@ namespace NHM_API.Controllers
             config = _config;
         }
 
+        [HttpGet("Get_DDL_M_FinancialYear_Select")]
+        public async Task<IActionResult> Get_DDL_M_FinancialYear_Select(int M_UserID)
+        {
+            try
+            {
+                var result = await commanDDLRepository.DDL_M_FinancialYear_Select(M_UserID);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(ex);
+            }
+        }
+
+        [HttpGet("Get_DDL_M_Month_Select")]
+        public async Task<IActionResult> Get_DDL_M_Month_Select(int M_UserID)
+        {
+            try
+            {
+                var result = await commanDDLRepository.DDL_M_Month_Select(M_UserID);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(ex);
+            }
+        }
+
         [HttpGet("Get_DDL_M_Designation_Select")]
         public async Task<IActionResult> Get_DDL_M_Designation_Select(int M_UserID)
         {

@@ -35,11 +35,11 @@ namespace NHM_API.Controllers
 
         [Authorize]
         [HttpGet("Get_DB_T_GrievanceRegistration_Select")]
-        public async Task<IActionResult> Get_DB_T_GrievanceRegistration_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        public async Task<IActionResult> Get_DB_T_GrievanceRegistration_Select(int M_FinancialYearID, int M_MonthID, DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
         {
             try
             {
-                var result = await dashboardRepository.DB_T_GrievanceRegistration_Select(GrievanceDate, M_IndicatorGrievanceAreaID, M_DistrictID, M_TalukaID, M_IndicatorGrievanceTypeID, M_StatusID, "PhotoPath", ShowBy, Flag, Language, M_UserID, FromTop, ToTop);
+                var result = await dashboardRepository.DB_T_GrievanceRegistration_Select(M_FinancialYearID, M_MonthID, GrievanceDate, M_IndicatorGrievanceAreaID, M_DistrictID, M_TalukaID, M_IndicatorGrievanceTypeID, M_StatusID, "PhotoPath", ShowBy, Flag, Language, M_UserID, FromTop, ToTop);
                 if (result.Count() > 0)
                 {
                     res.Code = Convert.ToInt32(HttpStatusCode.OK);

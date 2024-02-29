@@ -17,6 +17,7 @@ namespace DAL.Repository.Interface
         Task<List<CommanAllDDL>> DDL_M_Taluka_Select(int M_StateID, int M_DistrictID, string Language, int M_UserID);
         Task<List<CommanAllDDL>> DDL_M_Village_Select(int M_StateID, int M_DistrictID, int M_TalukaID, string Language, int M_UserID);
         Task<List<CommanAllDDL>> DDL_M_Indicator_Select(int GroupID, string Language, int M_UserID);
-
+        Task<List<CommanAllDDL>> DDL_M_FinancialYear_Select(int M_UserID);
+        Task<List<CommanAllDDL>> DDL_M_Month_Select(int M_UserID);
     }
 }

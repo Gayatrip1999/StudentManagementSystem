@@ -71,6 +71,21 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<CommanAllDDL>> DDL_M_FinancialYear_Select(int M_UserID)
+        {
+            var sp = "DDL_M_FinancialYear_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
+                    new
+                    {
+                        M_UserID = M_UserID,
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
         public async Task<List<CommanAllDDL>> DDL_M_Indicator_Select(int GroupID, string Language, int M_UserID)
         {
             var sp = "DDL_M_Indicator_Select";
@@ -85,6 +100,21 @@ namespace DAL.Repository
 
                     }, commandType: CommandType.StoredProcedure);
 
+
+                return result.ToList();
+            }
+        }
+
+        public async Task<List<CommanAllDDL>> DDL_M_Month_Select(int M_UserID)
+        {
+            var sp = "DDL_M_Month_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<CommanAllDDL>(sp,
+                    new
+                    {
+                        M_UserID = M_UserID,
+                    }, commandType: CommandType.StoredProcedure);
 
                 return result.ToList();
             }
