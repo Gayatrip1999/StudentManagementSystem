@@ -106,5 +106,24 @@ namespace DAL.Repository
                 return result.ToList();
             }
         }
+
+        public async Task<List<DB_WEB_MainCount_Select_Model>> DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag)
+        {
+            var SP = "DB_WEB_MainCount_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<DB_WEB_MainCount_Select_Model>(SP,
+                    new
+                    {
+                        M_FinancialYearID = M_FinancialYearID,
+                        M_MonthID = M_MonthID,
+                        M_UserID = M_UserID,
+                        Flag = Flag
+
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
     }
 }

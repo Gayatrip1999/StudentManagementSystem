@@ -93,6 +93,7 @@ namespace BOL.Model
         public string? GrievanceDetails { get; set; }
         public int? M_StatusID { get; set; }
         public string? StatusName { get; set; }
+        public DateTime? TransactionDate { get; set; }
         public int? M_UserID { get; set; }
 
     }
@@ -113,6 +114,13 @@ namespace BOL.Model
         public string? ActionReport { get; set; }
         public string? ActionRemark { get; set; }
         public int? M_UserID { get; set; }
+    }
+
+    //--------------------------DashBoardCount-------------------------//
+    public class DB_WEB_MainCount_Select_Model
+    {
+        public string? ParamName { get; set; }
+        public int? TotalCount { get; set;}
     }
 
 }

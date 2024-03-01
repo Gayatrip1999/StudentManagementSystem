@@ -14,5 +14,8 @@ namespace DAL.Repository.Interface
         Task<List<DB_UserWiseGrievanceStatus_Select_Model>> DB_UserWiseGrievanceStatus_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseSiteVisit_Action(DB_T_GrievanceRegistrationWiseSiteVisit_Action_Model obj_dB_T_GrievanceRegistrationWiseSiteVisit_Action);
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action);
+
+        Task<List<DB_WEB_MainCount_Select_Model>> DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag);
+
     }
 }

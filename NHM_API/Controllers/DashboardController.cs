@@ -33,6 +33,43 @@ namespace NHM_API.Controllers
             config = _config;
         }
 
+        #region DB_WEB_MainCount
+        [Authorize]
+        [HttpGet("Get_DB_WEB_MainCount_Select")]
+        public async Task<IActionResult> Get_DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_WEB_MainCount_Select(M_FinancialYearID, M_MonthID, M_UserID, Flag);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = false;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+        #endregion
+
+
         [Authorize]
         [HttpGet("Get_DB_T_GrievanceRegistration_Select")]
         public async Task<IActionResult> Get_DB_T_GrievanceRegistration_Select(int M_FinancialYearID, int M_MonthID, DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
