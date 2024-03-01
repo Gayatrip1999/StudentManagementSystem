@@ -51,6 +51,14 @@ namespace BOL.Model
             public string? GrievanceDetails { get; set; }
             public int? M_StatusID { get; set; }
             public string? StatusName { get; set; }
+            public DateTime? TransactionDate { get; set; }
+            public DateTime? AcknowledgeDate { get; set; }
+            public DateTime? VisitCompletedDate { get; set; }
+            public DateTime? ActionReportDate { get; set; }
+            public string? VisitPhoto { get; set; }
+            public string? VisitRemark { get; set; }
+            public string? ActionReport { get; set; }
+            public string? ActionRemark { get; set; }
             public int? M_UserID { get; set; }
 
     }

@@ -69,12 +69,12 @@ builder.Services.TryAddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.TryAddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.TryAddScoped<IReportRepositories, ReportRepositories>();
 
-//builder.Environment.WebRootPath =  "http://nhmapi.cdatinfotech.com/ , http://demo.cdatinfotech.com/, https://localhost:7241/, https://localhost:7116";
+//builder.Environment.WebRootPath =  "http://amchimulagiapi.cdatinfotech.com/ , http://demo.cdatinfotech.com/, https://localhost:7241/, https://localhost:7116";
 /* NHM Demo   */
-builder.Environment.WebRootPath = "http://demoapi.nhm.cdatinfotech.com//";
+builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/";
 
 /* NHM Live   */
-//builder.Environment.WebRootPath = "http://nhmapi.cdatinfotech.com/";
+//builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/";
 
 builder.Services.AddMvcCore();
 

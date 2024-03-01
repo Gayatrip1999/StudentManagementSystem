@@ -39,7 +39,7 @@ namespace NHM_API.Controllers
         {
             try
             {
-                var result = await dashboardRepository.DB_T_GrievanceRegistration_Select(M_FinancialYearID, M_MonthID, GrievanceDate, M_IndicatorGrievanceAreaID, M_DistrictID, M_TalukaID, M_IndicatorGrievanceTypeID, M_StatusID, "PhotoPath", ShowBy, Flag, Language, M_UserID, FromTop, ToTop);
+                var result = await dashboardRepository.DB_T_GrievanceRegistration_Select(M_FinancialYearID, M_MonthID, GrievanceDate, M_IndicatorGrievanceAreaID, M_DistrictID, M_TalukaID, M_IndicatorGrievanceTypeID, M_StatusID, WebRootPath + "Upload/", ShowBy, Flag, Language, M_UserID, FromTop, ToTop);
                 if (result.Count() > 0)
                 {
                     res.Code = Convert.ToInt32(HttpStatusCode.OK);
