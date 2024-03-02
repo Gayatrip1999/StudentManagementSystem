@@ -59,6 +59,8 @@ namespace BOL.Model
             public string? VisitRemark { get; set; }
             public string? ActionReport { get; set; }
             public string? ActionRemark { get; set; }
+            public string? Feedback { get; set; }
+            public DateTime? FeedbackDate { get; set; }
             public int? M_UserID { get; set; }
 
     }
@@ -113,6 +115,16 @@ namespace BOL.Model
         public int? T_GrievanceRegistrationID { get; set; }
         public string? ActionReport { get; set; }
         public string? ActionRemark { get; set; }
+        public int? M_UserID { get; set; }
+    }
+
+    public class DB_UserWiseGrievanceStatusFeedback_Action_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        [Required(ErrorMessage = "The Feedback field is required")]
+        public string? Feedback { get; set; }
+        [Required(ErrorMessage = "The M_UserID field is required")]
         public int? M_UserID { get; set; }
     }
 

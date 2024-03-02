@@ -83,6 +83,17 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<ResponsesCode_Validation>> DB_UserWiseGrievanceStatusFeedback_Action(DB_UserWiseGrievanceStatusFeedback_Action_Model obj_dB_UserWiseGrievanceStatusFeedback_Action)
+        {
+            var sp = "DB_UserWiseGrievanceStatusFeedback_Action";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_dB_UserWiseGrievanceStatusFeedback_Action
+                    , commandType: CommandType.StoredProcedure);
+                return result.ToList();
+            }
+        }
+
         public async Task<List<DB_UserWiseGrievanceStatus_Select_Model>> DB_UserWiseGrievanceStatus_Select(DateTime? GrievanceDate, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
         {
             var SP = "DB_UserWiseGrievanceStatus_Select";
