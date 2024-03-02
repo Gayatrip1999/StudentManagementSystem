@@ -128,6 +128,18 @@ namespace BOL.Model
         public int? M_UserID { get; set; }
     }
 
+    public class DB_T_GrievanceRegistrationEscalated_Action_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        [Required(ErrorMessage = "The EscalatedRemark field is required")]
+        public string? EscalatedRemark { get; set; }
+        [Required(ErrorMessage = "The Flag field is required")]
+        public string? Flag { get; set; }
+        [Required(ErrorMessage = "The M_UserID field is required")]
+        public int? M_UserID { get; set; }
+    }
+
     //--------------------------DashBoardCount-------------------------//
     public class DB_WEB_MainCount_Select_Model
     {
