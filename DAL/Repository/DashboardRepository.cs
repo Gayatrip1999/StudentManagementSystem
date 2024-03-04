@@ -30,6 +30,17 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action(DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action)
+        {
+            var sp = "DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action
+                    , commandType: CommandType.StoredProcedure);
+                return result.ToList();
+            }
+        }
+
         public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action)
         {
             var sp = "DB_T_GrievanceRegistrationWiseReport_Action";

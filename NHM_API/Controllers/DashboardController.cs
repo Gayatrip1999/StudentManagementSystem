@@ -19,6 +19,7 @@ namespace NHM_API.Controllers
         private readonly string RootDir = "wwwroot\\Upload\\";
         private readonly string Report = "wwwroot\\Upload\\AamchiMulgi\\ActionReport" + "\\";
         private readonly string Photo = "wwwroot\\Upload\\AamchiMulgi\\VisitPhoto" + "\\";
+        private readonly string StateNodalReport = "wwwroot\\Upload\\AamchiMulgi\\ActionReportStateNodal" + "\\";
         private readonly string WebRootPath;
         private IConfiguration config;
         private readonly IDashboardRepository dashboardRepository;
@@ -453,6 +454,77 @@ namespace NHM_API.Controllers
 
         }
 
+        #region
+        [Authorize]
+        [HttpPatch("Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action")]
+        public async Task<IActionResult> Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action([FromForm] DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action(obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action);
+                if (result.Count > 0)
+                {
+                    foreach (var item in result)
+                    {
+                        if (item.Responsecode == 1)
+                        {
+                            if (obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action.ActionReportStateNodal != null)
+                            {
+                                if (!Directory.Exists(RootDir))
+                                {
+                                    Directory.CreateDirectory(RootDir);
+                                }
+                                if (!Directory.Exists(StateNodalReport))
+                                {
+                                    Directory.CreateDirectory(StateNodalReport);
+                                }
+                                // Convert base64 string to byte array
+                                byte[] DocBytes = Convert.FromBase64String(obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action.ActionReportStateNodal);
+                                var fileName = $"{obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action.T_GrievanceRegistrationID}.pdf";
+                                var filePath = Path.Combine(Directory.GetCurrentDirectory(), StateNodalReport, fileName);
+                                System.IO.File.WriteAllBytes(filePath, DocBytes);
+                            }
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "ActionReportStateNodal Save Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 2)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Record Not Exists For Update";
+                            res.Data = result;
+                            res.Status = false;
+                            return Ok(res);
+                        }
+                    }
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = false;
+                    return Ok(res);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+        #endregion
 
     }
 }

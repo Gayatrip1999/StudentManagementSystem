@@ -113,6 +113,7 @@ namespace BOL.Model
     {
         [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
         public int? T_GrievanceRegistrationID { get; set; }
+        [Required(ErrorMessage = "The ActionReport field is required")]
         public string? ActionReport { get; set; }
         public string? ActionRemark { get; set; }
         public int? M_UserID { get; set; }
@@ -139,6 +140,18 @@ namespace BOL.Model
         [Required(ErrorMessage = "The M_UserID field is required")]
         public int? M_UserID { get; set; }
     }
+
+    #region StateNodal
+    public class DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        [Required(ErrorMessage = "The ActionReportStateNodal field is required")]
+        public string? ActionReportStateNodal { get; set; }
+        public string? ActionRemark { get; set; }
+        public int? M_UserID { get; set; }
+    }
+    #endregion
 
     //--------------------------DashBoardCount-------------------------//
     public class DB_WEB_MainCount_Select_Model
