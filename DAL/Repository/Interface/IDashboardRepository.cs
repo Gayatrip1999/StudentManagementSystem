@@ -16,9 +16,15 @@ namespace DAL.Repository.Interface
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action);
         Task<List<ResponsesCode_Validation>> DB_UserWiseGrievanceStatusFeedback_Action(DB_UserWiseGrievanceStatusFeedback_Action_Model obj_dB_UserWiseGrievanceStatusFeedback_Action);
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationEscalated_Action(DB_T_GrievanceRegistrationEscalated_Action_Model obj_dB_T_GrievanceRegistrationEscalated_Action);
-        Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action(DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action);
 
+        #region StateNodal
+        Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action(DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action);
+        Task<List<DB_T_GrievanceRegistrationStateNodal_Select_Model>> DB_T_GrievanceRegistrationStateNodal_Select(int M_FinancialYearID, int M_MonthID, DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop);
+        #endregion
+
+        #region DB_WEB_MainCount
         Task<List<DB_WEB_MainCount_Select_Model>> DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag);
+        #endregion
 
     }
 }

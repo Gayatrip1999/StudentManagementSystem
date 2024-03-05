@@ -30,6 +30,36 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<DB_T_GrievanceRegistrationStateNodal_Select_Model>> DB_T_GrievanceRegistrationStateNodal_Select(int M_FinancialYearID, int M_MonthID, DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string PhotoPath, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        {
+            var SP = "DB_T_GrievanceRegistrationStateNodal_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<DB_T_GrievanceRegistrationStateNodal_Select_Model>(SP,
+                    new
+                    {
+                        M_FinancialYearID = M_FinancialYearID,
+                        M_MonthID = M_MonthID,
+                        GrievanceDate = GrievanceDate,
+                        M_IndicatorGrievanceAreaID = M_IndicatorGrievanceAreaID,
+                        M_DistrictID = M_DistrictID,
+                        M_TalukaID = M_TalukaID,
+                        M_IndicatorGrievanceTypeID = M_IndicatorGrievanceTypeID,
+                        M_StatusID = M_StatusID,
+                        PhotoPath = PhotoPath,
+                        ShowBy = ShowBy,
+                        Flag = Flag,
+                        Language = Language,
+                        M_UserID = M_UserID,
+                        FromTop = FromTop,
+                        ToTop = ToTop,
+
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
         public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action(DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action)
         {
             var sp = "DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action";

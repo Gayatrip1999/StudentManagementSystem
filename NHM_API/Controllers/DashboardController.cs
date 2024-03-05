@@ -454,7 +454,7 @@ namespace NHM_API.Controllers
 
         }
 
-        #region
+        #region StateNodal
         [Authorize]
         [HttpPatch("Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action")]
         public async Task<IActionResult> Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action([FromForm] DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action)
@@ -514,6 +514,40 @@ namespace NHM_API.Controllers
                     return Ok(res);
                 }
 
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+        
+        [Authorize]
+        [HttpGet("Get_DB_T_GrievanceRegistrationStateNodal_Select")]
+        public async Task<IActionResult> Get_DB_T_GrievanceRegistrationStateNodal_Select(int M_FinancialYearID, int M_MonthID, DateTime? GrievanceDate, int M_IndicatorGrievanceAreaID, int M_DistrictID, int M_TalukaID, int M_IndicatorGrievanceTypeID, int M_StatusID, string ShowBy, string Flag, string Language, int M_UserID, int FromTop, int ToTop)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_T_GrievanceRegistrationStateNodal_Select(M_FinancialYearID, M_MonthID, GrievanceDate, M_IndicatorGrievanceAreaID, M_DistrictID, M_TalukaID, M_IndicatorGrievanceTypeID, M_StatusID, WebRootPath + "Upload/", ShowBy, Flag, Language, M_UserID, FromTop, ToTop);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = false;
+                    return Ok(res);
+                }
             }
             catch (Exception ex)
             {
