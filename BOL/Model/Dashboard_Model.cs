@@ -142,6 +142,13 @@ namespace BOL.Model
     }
 
     #region StateNodal
+    //---StateNodal DashBoardCount---//
+    public class DB_WEB_StateNodalMainCount_Select_Model 
+    {
+        public string? ParamName { get; set; }
+        public int? TotalCount { get; set; }
+    }
+
     public class DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model
     {
         [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
@@ -154,6 +161,8 @@ namespace BOL.Model
 
     public class DB_T_GrievanceRegistrationStateNodal_Select_Model
     {
+        public int RowNum { get; set; }
+        public int TotalCount { get; set; }
         public int T_GrievanceRegistrationID { get; set; }
         public int M_FinancialYearID { get; set; }
         public int M_MonthID { get; set; }
@@ -184,6 +193,7 @@ namespace BOL.Model
         public int M_UserID { get; set; }
     }
 
+
     #endregion
 
     //--------------------------DashBoardCount-------------------------//
@@ -192,5 +202,7 @@ namespace BOL.Model
         public string? ParamName { get; set; }
         public int? TotalCount { get; set;}
     }
+
+    
 
 }

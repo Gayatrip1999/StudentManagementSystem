@@ -456,6 +456,40 @@ namespace NHM_API.Controllers
 
         #region StateNodal
         [Authorize]
+        [HttpGet("Get_DB_WEB_StateNodalMainCount_Select")]
+        public async Task<IActionResult> Get_DB_WEB_StateNodalMainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_WEB_StateNodalMainCount_Select(M_FinancialYearID, M_MonthID, M_UserID, Flag);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = false;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+
+        [Authorize]
         [HttpPatch("Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action")]
         public async Task<IActionResult> Patch_DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action([FromForm] DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model obj_dB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action)
         {
