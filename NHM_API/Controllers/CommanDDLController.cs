@@ -40,7 +40,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -73,7 +73,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -106,7 +106,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -139,7 +139,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -172,7 +172,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -205,7 +205,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -238,7 +238,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -271,7 +271,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -304,7 +304,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;
@@ -337,7 +337,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = true;

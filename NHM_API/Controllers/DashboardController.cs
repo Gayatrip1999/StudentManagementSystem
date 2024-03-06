@@ -52,7 +52,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = false;
@@ -61,7 +61,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -88,7 +88,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = false;
@@ -97,7 +97,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -159,7 +159,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = true;
@@ -185,7 +185,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = false;
@@ -194,7 +194,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -264,7 +264,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -335,7 +335,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -390,7 +390,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = true;
@@ -445,7 +445,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = true;
@@ -472,7 +472,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = false;
@@ -481,7 +481,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -551,7 +551,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
@@ -576,7 +576,7 @@ namespace NHM_API.Controllers
                 }
                 else
                 {
-                    res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
                     res.Message = "Record Not Found";
                     res.Data = result;
                     res.Status = false;
@@ -585,7 +585,7 @@ namespace NHM_API.Controllers
             }
             catch (Exception ex)
             {
-                res.Code = Convert.ToInt32(HttpStatusCode.NotFound);
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
                 res.Message = "System Error";
                 res.Data = ex;
                 res.Status = false;
