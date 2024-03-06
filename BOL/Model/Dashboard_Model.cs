@@ -189,7 +189,16 @@ namespace BOL.Model
         public string GrievanceDetails { get; set; }
         public int M_StatusID { get; set; }
         public string StatusName { get; set; }
-        public string TransactionDate { get; set; }
+        public DateTime TransactionDate { get; set; }
+        public DateTime ActionReportDate { get; set; }
+        public DateTime AcknowledgeDate { get; set; }
+        public string VisitPhoto { get; set; }
+        public string ActionReport { get; set; }
+        public string ActionRemark { get; set; }
+        public int M_StatusStateNodalID { get; set; }
+        public string ActionReportStateNodal { get; set; }
+        public string ActionRemarkStateNodal { get; set; }
+        public string Feedback { get; set; }
         public int M_UserID { get; set; }
     }
 
