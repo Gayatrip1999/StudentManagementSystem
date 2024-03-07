@@ -152,6 +152,7 @@ namespace BOL.Model
     {
         public string? ParamName { get; set; }
         public int? TotalCount { get; set; }
+        public string? LableName { get; set; }
     }
 
     public class DB_T_GrievanceRegistrationWiseActionRemarkStateNodal_Action_Model
