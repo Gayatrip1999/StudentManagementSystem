@@ -61,6 +61,9 @@ namespace BOL.Model
             public string? ActionRemark { get; set; }
             public string? Feedback { get; set; }
             public DateTime? FeedbackDate { get; set; }
+            public string ActionReportStateNodal { get; set; }
+            public string ActionRemarkStateNodal { get; set; }
+            public DateTime? ActionReportDateStateNodal { get; set; }
             public int? M_UserID { get; set; }
 
     }
@@ -96,6 +99,8 @@ namespace BOL.Model
         public int? M_StatusID { get; set; }
         public string? StatusName { get; set; }
         public DateTime? TransactionDate { get; set; }
+        public string Feedback { get; set; }
+        public DateTime? FeedbackDate { get; set; }
         public int? M_UserID { get; set; }
 
     }
@@ -199,6 +204,9 @@ namespace BOL.Model
         public string ActionReportStateNodal { get; set; }
         public string ActionRemarkStateNodal { get; set; }
         public string Feedback { get; set; }
+        public string EscalatedRemark { get; set; }
+        public DateTime? EscalatedDate { get; set; }
+        public DateTime? ActionReportDateStateNodal { get; set; }
         public int M_UserID { get; set; }
     }
 
