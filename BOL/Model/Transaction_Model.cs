@@ -45,6 +45,8 @@ namespace BOL.Model
             public int M_IndicatorGrievanceTypeID { get; set; }
             [Required(ErrorMessage = "The GrievanceDetails field is required")]
             public string GrievanceDetails { get; set; }
+            [Required(ErrorMessage = "The VanNumber field is required")]
+            public string VanNumber { get; set; }
             [Required(ErrorMessage = "The M_UserID field is required")]
             public int M_UserID { get; set; }
             
