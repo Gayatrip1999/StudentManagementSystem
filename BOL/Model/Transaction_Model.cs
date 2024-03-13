@@ -31,22 +31,16 @@ namespace BOL.Model
             public string HospitalName { get; set; }
             [Required(ErrorMessage = "The HospitalAddress field is required")]
             public string HospitalAddress { get; set; }
-            [Required(ErrorMessage = "The DoctorName field is required")]
-            public string DoctorName { get; set; }
-            [Required(ErrorMessage = "The DoctorAddress field is required")]
-            public string DoctorAddress { get; set; }
-            [Required(ErrorMessage = "The ReferredDoctorName field is required")]
-            public string ReferredDoctorName { get; set; }
-            [Required(ErrorMessage = "The PatientName field is required")]
-            public string PatientName { get; set; }
-            [Required(ErrorMessage = "The PatientAddress field is required")]
-            public string PatientAddress { get; set; }
+            public string? DoctorName { get; set; }
+            public string? DoctorAddress { get; set; }
+            public string? ReferredDoctorName { get; set; }
+            public string? PatientName { get; set; }
+            public string? PatientAddress { get; set; }
             [Required(ErrorMessage = "The M_IndicatorGrievanceTypeID field is required")]
             public int M_IndicatorGrievanceTypeID { get; set; }
             [Required(ErrorMessage = "The GrievanceDetails field is required")]
             public string GrievanceDetails { get; set; }
-            [Required(ErrorMessage = "The VanNumber field is required")]
-            public string VanNumber { get; set; }
+            public string? VanNumber { get; set; }
             [Required(ErrorMessage = "The M_UserID field is required")]
             public int M_UserID { get; set; }
             

@@ -170,6 +170,22 @@ namespace DAL.Repository
             }
         }
 
+        public async Task<List<DB_UserWiseGrievanceTrack_Select_Model>> DB_UserWiseGrievanceTrack_Select(int T_GrievanceRegistrationID, int M_UserID)
+        {
+            var SP = "DB_UserWiseGrievanceTrack_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<DB_UserWiseGrievanceTrack_Select_Model>(SP,
+                    new
+                    {
+                        T_GrievanceRegistrationID = T_GrievanceRegistrationID,
+                        M_UserID = M_UserID
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
         public async Task<List<DB_WEB_MainCount_Select_Model>> DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag)
         {
             var SP = "DB_WEB_MainCount_Select";

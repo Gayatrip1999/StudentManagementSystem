@@ -16,6 +16,7 @@ namespace DAL.Repository.Interface
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationWiseReport_Action(DB_T_GrievanceRegistrationWiseReport_Action_Model obj_dB_T_GrievanceRegistrationWiseReport_Action);
         Task<List<ResponsesCode_Validation>> DB_UserWiseGrievanceStatusFeedback_Action(DB_UserWiseGrievanceStatusFeedback_Action_Model obj_dB_UserWiseGrievanceStatusFeedback_Action);
         Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationEscalated_Action(DB_T_GrievanceRegistrationEscalated_Action_Model obj_dB_T_GrievanceRegistrationEscalated_Action);
+        Task<List<DB_UserWiseGrievanceTrack_Select_Model>> DB_UserWiseGrievanceTrack_Select( int T_GrievanceRegistrationID, int M_UserID);
 
         #region StateNodal
         Task<List<DB_WEB_StateNodalMainCount_Select_Model>> DB_WEB_StateNodalMainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag);

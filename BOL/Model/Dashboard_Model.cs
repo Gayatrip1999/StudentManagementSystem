@@ -213,8 +213,6 @@ namespace BOL.Model
         public string ActionReportDateStateNodal { get; set; }
         public int M_UserID { get; set; }
     }
-
-
     #endregion
 
     //--------------------------DashBoardCount-------------------------//
@@ -224,6 +222,12 @@ namespace BOL.Model
         public int? TotalCount { get; set;}
     }
 
-    
+    //--------------------------Grievance Status (Track)-------------------------//
+    public class DB_UserWiseGrievanceTrack_Select_Model
+    {
+        public string? LableName { get; set; }
+        public DateTime? Date { get;}
+        public string? DesignationName { get; set;}
+    }
 
 }
