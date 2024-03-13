@@ -99,9 +99,9 @@ namespace BOL.Model
         public string? GrievanceDetails { get; set; }
         public int? M_StatusID { get; set; }
         public string? StatusName { get; set; }
-        public DateTime? TransactionDate { get; set; }
+        public string? TransactionDate { get; set; }
         public string Feedback { get; set; }
-        public DateTime? FeedbackDate { get; set; }
+        public string? FeedbackDate { get; set; }
         public int? M_UserID { get; set; }
 
     }
