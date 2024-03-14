@@ -71,7 +71,7 @@ builder.Services.TryAddScoped<IReportRepositories, ReportRepositories>();
 
 //builder.Environment.WebRootPath =  "http://amchimulagiapi.cdatinfotech.com/ , http://demo.cdatinfotech.com/, https://localhost:7241/, https://localhost:7116";
 /* NHM Demo   */
-builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/";
+builder.Environment.WebRootPath = "http://api.amchimulgimaha.in/";
 
 /* NHM Live   */
 //builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/";
