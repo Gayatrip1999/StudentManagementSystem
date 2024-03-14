@@ -19,6 +19,24 @@ namespace DAL.Repository
             this.context = _context;
         }
 
+        public async Task<List<DB_GrievanceTypeWiseMainCount_Select_Model>> DB_GrievanceTypeWiseMainCount_Select(int M_FinancialYearID, int M_MonthID, string Flag, int M_UserID)
+        {
+            var SP = "DB_GrievanceTypeWiseMainCount_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<DB_GrievanceTypeWiseMainCount_Select_Model>(SP,
+                    new
+                    {
+                        M_FinancialYearID = M_FinancialYearID,
+                        M_MonthID = M_MonthID,
+                        Flag = Flag,
+                        M_UserID = M_UserID,
+                    }, commandType: CommandType.StoredProcedure);
+
+                return result.ToList();
+            }
+        }
+
         public async Task<List<ResponsesCode_Validation>> DB_T_GrievanceRegistrationEscalated_Action(DB_T_GrievanceRegistrationEscalated_Action_Model obj_dB_T_GrievanceRegistrationEscalated_Action)
         {
             var sp = "DB_T_GrievanceRegistrationEscalated_Action";

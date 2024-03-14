@@ -230,4 +230,11 @@ namespace BOL.Model
         public string? DesignationName { get; set;}
     }
 
+    public class DB_GrievanceTypeWiseMainCount_Select_Model
+    {
+        public int? M_IndicatorGrievanceTypeID { get; set; }
+        public string IndicatorName { get; set; }
+        public int TotalCount { get; set; }
+    }
+
 }

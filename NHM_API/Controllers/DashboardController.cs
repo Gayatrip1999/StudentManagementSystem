@@ -629,6 +629,40 @@ namespace NHM_API.Controllers
             }
         }
 
+        [Authorize]
+        [HttpGet("Get_DB_GrievanceTypeWiseMainCount_Select")]
+        public async Task<IActionResult> Get_DB_GrievanceTypeWiseMainCount_Select(int M_FinancialYearID, int M_MonthID, string Flag, int M_UserID)
+        {
+            try
+            {
+                var result = await dashboardRepository.DB_GrievanceTypeWiseMainCount_Select(M_FinancialYearID, M_MonthID, Flag, M_UserID);
+                if (result.Count() > 0)
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Successful";
+                    res.Data = result;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                    res.Message = "Record Not Found";
+                    res.Data = result;
+                    res.Status = false;
+                    return Ok(res);
+                }
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = false;
+                return Ok(res);
+            }
+        }
+
 
     }
 }
