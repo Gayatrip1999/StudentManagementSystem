@@ -64,6 +64,7 @@ namespace BOL.Model
             public string ActionReportStateNodal { get; set; }
             public string ActionRemarkStateNodal { get; set; }
             public string? ActionReportDateStateNodal { get; set; }
+            public string? EscalatedDate { get; set; }
             public string VanNumber { get; set; }
             public int? M_UserID { get; set; }
 
