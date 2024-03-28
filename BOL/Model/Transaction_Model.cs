@@ -17,17 +17,18 @@ namespace BOL.Model
     {
             [Required(ErrorMessage = "The M_IndicatorGrievanceAreaID field is required")]
             public int M_IndicatorGrievanceAreaID { get; set; }
-            public string CenterName { get; set; }
+            public string? CenterName { get; set; }
+
             [Required(ErrorMessage = "The M_DistrictID field is required")]
             public int M_DistrictID { get; set; }
             public int? M_TalukaID { get; set; }
             public int? M_VillageID { get; set; }
             [Required(ErrorMessage = "The AreaName field is required")]
-            public string AreaName { get; set; }
+            public string? AreaName { get; set; }
             [Required(ErrorMessage = "The AreaAdress field is required")]
-            public string AreaAdress { get; set; }
-            public string HospitalName { get; set; }
-            public string HospitalAddress { get; set; }
+            public string? AreaAdress { get; set; }
+            public string? HospitalName { get; set; }
+            public string? HospitalAddress { get; set; }
             public string? DoctorName { get; set; }
             public string? DoctorAddress { get; set; }
             public string? ReferredDoctorName { get; set; }
@@ -36,7 +37,7 @@ namespace BOL.Model
             [Required(ErrorMessage = "The M_IndicatorGrievanceTypeID field is required")]
             public int M_IndicatorGrievanceTypeID { get; set; }
             [Required(ErrorMessage = "The GrievanceDetails field is required")]
-            public string GrievanceDetails { get; set; }
+            public string? GrievanceDetails { get; set; }
             public string? VanNumber { get; set; }
             [Required(ErrorMessage = "The M_UserID field is required")]
             public int M_UserID { get; set; }
