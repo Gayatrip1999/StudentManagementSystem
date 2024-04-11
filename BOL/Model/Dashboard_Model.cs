@@ -238,4 +238,20 @@ namespace BOL.Model
         public int TotalCount { get; set; }
     }
 
+    //--------------------------T_GrievanceRegistration_Forward-------------------------//
+    public class T_GrievanceRegistration_Forward_Model
+    {
+        [Required(ErrorMessage = "The T_GrievanceRegistrationID field is required")]
+        public int? T_GrievanceRegistrationID { get; set; }
+        [Required(ErrorMessage = "The M_DistrictID field is required")]
+        public int? M_DistrictID { get; set; }
+        [Required(ErrorMessage = "The To_M_UserID field is required")]
+        public int? To_M_UserID { get; set; }
+        [Required(ErrorMessage = "The From_M_UserID field is required")]
+        public int? From_M_UserID { get; set; }
+        public string Remark { get; set; }
+        [Required(ErrorMessage = "The M_UserID field is required")]
+        public int? M_UserID { get; set; }
+    }
+
 }

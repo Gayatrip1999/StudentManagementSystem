@@ -663,6 +663,64 @@ namespace NHM_API.Controllers
             }
         }
 
+        #region T_GrievanceRegistration_Forward
+        [Authorize]
+        [HttpPatch("Patch_T_GrievanceRegistration_Forward")]
+        public async Task<IActionResult> Patch_T_GrievanceRegistration_Forward([FromForm] T_GrievanceRegistration_Forward_Model obj_t_GrievanceRegistration_Forward)
+        {
+            try
+            {
+                var result = await dashboardRepository.T_GrievanceRegistration_Forward(obj_t_GrievanceRegistration_Forward);
+                if (result.Count > 0)
+                {
+                    foreach (var item in result)
+                    {
+                        if (item.Responsecode == 1)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Forwarded Successfully";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                        else if (item.Responsecode == 2)
+                        {
+                            res.Code = Convert.ToInt32(HttpStatusCode.OK);
+                            res.Message = "Record Already Exists";
+                            res.Data = result;
+                            res.Status = true;
+                            return Ok(res);
+                        }
+                    }
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = true;
+                    return Ok(res);
+                }
+                else
+                {
+                    res.Code = Convert.ToInt32(HttpStatusCode.NotModified);
+                    res.Message = "Something went to wrong";
+                    res.Data = null;
+                    res.Status = true;
+                    return Ok(res);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                res.Code = Convert.ToInt32(HttpStatusCode.Conflict);
+                res.Message = "System Error";
+                res.Data = ex;
+                res.Status = true;
+                return Ok(res);
+            }
+
+        }
+
+        #endregion
+
 
     }
 }

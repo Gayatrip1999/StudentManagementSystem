@@ -195,5 +195,22 @@ namespace DAL.Repository
                 return result.ToList();
             }
         }
+
+        public async Task<List<M_User_ForwardDDL>> DDL_M_User_Forward_Select(int M_UserID)
+        {
+            var sp = "DDL_M_User_Forward_Select";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<M_User_ForwardDDL>(sp,
+                    new
+                    {
+                        M_UserID = M_UserID,
+
+                    }, commandType: CommandType.StoredProcedure);
+
+
+                return result.ToList();
+            }
+        }
     }
 }

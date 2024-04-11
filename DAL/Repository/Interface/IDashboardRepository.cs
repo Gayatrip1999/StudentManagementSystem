@@ -29,5 +29,9 @@ namespace DAL.Repository.Interface
         Task<List<DB_WEB_MainCount_Select_Model>> DB_WEB_MainCount_Select(int M_FinancialYearID, int M_MonthID, int M_UserID, string Flag);
         #endregion
 
+        #region T_GrievanceRegistration_Forward
+        Task<List<ResponsesCode_Validation>> T_GrievanceRegistration_Forward(T_GrievanceRegistration_Forward_Model obj_t_GrievanceRegistration_Forward);
+        #endregion
+
     }
 }

@@ -241,5 +241,19 @@ namespace DAL.Repository
                 return result.ToList();
             }
         }
+
+        #region T_GrievanceRegistration_Forward
+        public async Task<List<ResponsesCode_Validation>> T_GrievanceRegistration_Forward(T_GrievanceRegistration_Forward_Model obj_t_GrievanceRegistration_Forward)
+        {
+            var sp = "T_GrievanceRegistration_Forward";
+            using (var connection = context.CreateConnection)
+            {
+                var result = await connection.QueryAsync<ResponsesCode_Validation>(sp, obj_t_GrievanceRegistration_Forward
+                    , commandType: CommandType.StoredProcedure);
+                return result.ToList();
+            }
+        }
+        #endregion
+
     }
 }

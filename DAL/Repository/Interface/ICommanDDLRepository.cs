@@ -19,5 +19,7 @@ namespace DAL.Repository.Interface
         Task<List<CommanAllDDL>> DDL_M_Indicator_Select(int GroupID, string Language, int M_UserID);
         Task<List<CommanAllDDL>> DDL_M_FinancialYear_Select(int M_UserID);
         Task<List<CommanAllDDL>> DDL_M_Month_Select(int M_UserID);
+        Task<List<M_User_ForwardDDL>> DDL_M_User_Forward_Select(int M_UserID);
+
     }
 }
