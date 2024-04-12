@@ -57,6 +57,7 @@ namespace NHM_API.Controllers
                                 M_RoleID = result[i].M_RoleID,
                                 M_IndicatorGrievanceAreaID = result[i].M_IndicatorGrievanceAreaID,
                                 M_DistrictID = result[i].M_DistrictID,
+                                DistrcitName = result[i].DistrcitName,
                                 M_DesignationID = result[i].M_DesignationID,
                                 M_EmployeeID = result[i].M_EmployeeID,
                                 EmployeeName = result[i].EmployeeName,

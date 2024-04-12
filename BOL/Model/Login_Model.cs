@@ -34,6 +34,7 @@ namespace BOL.Model
         public int M_RoleID { get; set; }
         public int? M_IndicatorGrievanceAreaID { get; set; }
         public int? M_DistrictID { get; set; }
+        public string DistrcitName { get; set; }
         public int? M_DesignationID { get; set; }
         public int M_EmployeeID { get; set; }
         public string EmployeeName { get; set; }
