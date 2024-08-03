@@ -17,6 +17,7 @@ namespace BOL.Model
         public int ValueID { get; set; }
         public string? ValueParam { get; set; }
         public int M_DistrictID { get; set; }
+        public int M_RoleID { get; set; }
     }
 
 }
