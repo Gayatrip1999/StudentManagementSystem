@@ -212,7 +212,8 @@ namespace BOL.Model
         public string ACK_Date { get; set; }
         public string VanNumber { get; set; }
         public string ActionReportDateStateNodal { get; set; }
-        public int M_UserID { get; set; }
+        public int OfficerID { get; set; }
+        public string OfficerName { get; set; }
     }
     #endregion
 
