@@ -214,6 +214,7 @@ namespace BOL.Model
         public string ActionReportDateStateNodal { get; set; }
         public int OfficerID { get; set; }
         public string OfficerName { get; set; }
+        public string OfficerArea { get; set; }
     }
     #endregion
 

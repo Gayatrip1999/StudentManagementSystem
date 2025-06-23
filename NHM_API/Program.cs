@@ -69,13 +69,13 @@ builder.Services.TryAddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.TryAddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.TryAddScoped<IReportRepositories, ReportRepositories>();
 
-//builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/ , http://demo.cdatinfotech.com/, https://localhost:7241/, https://localhost:7116";
+////builder.Environment.WebRootPath = "http://amchimulagiapi.cdatinfotech.com/ , http://demo.cdatinfotech.com/, https://localhost:7241/, https://localhost:7116";
 /* AmchiMulgi Demo   */
 
 builder.Environment.WebRootPath = "https://apiamchimulgimaha.cdat.work/";
 
 
-///* AmchiMulgi Live   */
+/* AmchiMulgi Live   */
 //builder.Environment.WebRootPath = "https://api.amchimulgimaha.in/";
 
 builder.Services.AddMvcCore();
