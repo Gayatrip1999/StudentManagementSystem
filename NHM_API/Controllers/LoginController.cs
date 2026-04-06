@@ -36,7 +36,7 @@ namespace NHM_API.Controllers
             try
             {
               List<LoginResult> obj = new List<LoginResult>();
-                //var user = Authenticate(login_Model);
+
                     var result =  await loginRepository.LoginToken(login_Model.Username, login_Model.Password, login_Model.ApplicationType);
                     if (result.Count > 0)
                     {
@@ -54,13 +54,6 @@ namespace NHM_API.Controllers
                                 expires_in = DateTime.Now.AddMinutes(15),
                                 token_type = "bearer",
                                 M_UserID = result[i].M_UserID,
-                                M_RoleID = result[i].M_RoleID,
-                                M_IndicatorGrievanceAreaID = result[i].M_IndicatorGrievanceAreaID,
-                                M_DistrictID = result[i].M_DistrictID,
-                                DistrcitName = result[i].DistrcitName,
-                                M_DesignationID = result[i].M_DesignationID,
-                                M_EmployeeID = result[i].M_EmployeeID,
-                                EmployeeName = result[i].EmployeeName,
                                 Loginmessage = result[i].Loginmessage,
                                 Responsecode = result[i].Responsecode,
                             });
@@ -132,19 +125,6 @@ namespace NHM_API.Controllers
             new Login_Model{Username="Swati", Password="Shah"},
             new Login_Model{Username="Rashmi", Password="Shah"},
         };
-        //[Authorize]
-        //[HttpGet]
-        //[Route("GetLogin")]
-        //public List<Login_Model> GetLogin()
-        //{
-        //    try
-        //    {
-        //        return lisMembers;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return null;
-        //    }
-        //}
+
     }
 }
